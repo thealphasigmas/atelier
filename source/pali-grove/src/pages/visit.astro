@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import { mapUrl } from '../content';
+---
+<Base title="Your First Visit | Pali Grove Dental Studio" description="See what a first appointment at Pali Grove could look like, with sample hours and questions for new patients.">
+  <section class="wrap inner-hero">
+    <a class="eyebrow breadcrumb" href="/atelier/pali-grove/">Home</a>
+    <h1>Plan your visit.</h1>
+    <p>Set aside about 30 minutes for a first consultation. Here’s what a visit to the studio could look like.</p>
+    <a class="button" href="/atelier/pali-grove/appointments/">Book a visit</a>
+  </section>
+  <section class="wrap visit-grid">
+    <figure class="visit-room">
+      <Photo name="studio" alt="Illustrative dental treatment room at Pali Grove." sizes="(max-width: 790px) 90vw, 680px" priority />
+    </figure>
+    <div class="visit-details">
+      <h2>In Bandra West</h2>
+      <dl>
+        <div><Icon name="pin" /><div><dt>Neighbourhood</dt><dd>Pali Hill, Bandra West, Mumbai</dd></div></div>
+        <div><Icon name="clock" /><div><dt>Sample clinic hours</dt><dd>Monday–Saturday, 10 am–7 pm<br />Sunday closed</dd></div></div>
+        <div><Icon name="chat" /><div><dt>Consultation languages</dt><dd>English, Hindi and Marathi</dd></div></div>
+      </dl>
+      <a class="text-link" href={mapUrl}>View Pali Hill on Google Maps</a>
+    </div>
+  </section>
+  <section class="wrap visit-faq section-space" aria-labelledby="faq-title">
+    <div><p class="eyebrow">Before you come in</p><h2 id="faq-title">Good to know.</h2></div>
+    <Faq />
+  </section>
+</Base>

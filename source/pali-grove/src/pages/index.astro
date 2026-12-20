@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import TreatmentList from '../components/TreatmentList.astro';
+const featured = [
+  { id: 'check-ups', image: 'checkup', title: 'Check-ups & cleaning', copy: 'Start with an exam and talk through what your dentist finds.' },
+  { id: 'aligners', image: 'aligner', title: 'Clear aligners', copy: 'Explore how clear aligners work and whether they suit you.' },
+] as const;
+---
+<Base title="Pali Grove Dental Studio | Bandra West, Mumbai" description="A neighbourhood dental studio concept in Bandra West, Mumbai. Explore treatments and see what a first visit looks like.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-heading">
+      <div>
+        <p class="eyebrow location-line"><Icon name="pin" size={17} /> Pali Hill, Mumbai</p>
+        <h1 id="hero-title">Your dentist in <em>Bandra West.</em></h1>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-intro">Check-ups, clear aligners and everyday dental care for the whole family.</p>
+        <div class="actions">
+          <a class="button" href="/atelier/pali-grove/appointments/">Book a visit</a>
+          <a class="text-link" href="/atelier/pali-grove/treatments/">View treatments</a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <Photo name="operatory" alt="A sage-green dental chair under an examination light in a bright treatment room." sizes="(max-width: 790px) 164vw, (max-width: 1260px) 92vw, 1152px" priority />
+      <figcaption>Inside Pali Grove Dental Studio</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <dl class="quick-info">
+      <div>
+        <Icon name="pin" />
+        <div><dt>In your neighbourhood</dt><dd><a href="/atelier/pali-grove/visit/">Pali Hill, Bandra West</a></dd></div>
+      </div>
+      <div>
+        <Icon name="clock" />
+        <div><dt>Clinic hours</dt><dd>Mon–Sat, 10 am–7 pm</dd></div>
+      </div>
+      <div>
+        <Icon name="chat" />
+        <div><dt>Consultation languages</dt><dd>English, Hindi &amp; Marathi</dd></div>
+      </div>
+    </dl>
+  </div>
+
+  <section class="wrap home-treatments section-space" aria-labelledby="treatments-title">
+    <div class="care-intro">
+      <p class="eyebrow">Treatments</p>
+      <h2 id="treatments-title">Find the care you need.</h2>
+      <p>Start with whatever brought you in, from a routine clean to questions about straightening your teeth.</p>
+      <a class="text-link" href="/atelier/pali-grove/treatments/">See all treatments</a>
+    </div>
+    <div class="care-services">
+      <div class="featured-treatments">
+        {featured.map(({ id, image, title, copy }) => (
+          <a class="featured-treatment" href={`/atelier/pali-grove/treatments/#${id}`}>
+            <figure><Photo name={image} alt="" sizes="(max-width: 560px) 90vw, (max-width: 1070px) 45vw, (max-width: 1540px) 32vw, 490px" /></figure>
+            <div class="featured-treatment-copy">
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <TreatmentList compact exclude={featured.map(({ id }) => id)} />
+    </div>
+  </section>
+
+  <section class="about-band section-space" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="portrait">
+        <Photo name="dentist" alt="Illustrative portrait of the studio’s dentist in forest-green scrubs." sizes="(max-width: 790px) 90vw, 490px" />
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow">Meet your dentist</p>
+        <h2 id="about-title">A first visit starts <br />with a conversation.</h2>
+        <p>Dr Meera Rao is the dentist at the heart of this fictional studio. Tell her what brought you in, ask about anything that worries you and talk through your options before deciding what comes next.</p>
+        <a class="text-link" href="/atelier/pali-grove/studio/">Meet Dr Meera &amp; see the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap home-visit section-space" aria-labelledby="first-title">
+    <div class="home-visit-copy">
+      <p class="eyebrow">New patients</p>
+      <h2 id="first-title">Your first visit.</h2>
+      <p>Set aside about 30 minutes. We’ll talk about what brought you in, examine your teeth and gums, and explain any next steps.</p>
+      <a class="text-link" href="/atelier/pali-grove/visit/">Plan your first visit</a>
+    </div>
+    <figure class="room-photo">
+      <Photo name="exam" alt="A dentist reviews an on-screen dental scan with a patient in the treatment chair." sizes="(max-width: 790px) 92vw, 650px" />
+    </figure>
+  </section>
+</Base>

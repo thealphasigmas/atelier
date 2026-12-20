@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import TreatmentList from '../components/TreatmentList.astro';
+---
+<Base title="Dental Treatments | Pali Grove Dental Studio" description="Explore check-ups, aligners, fillings, children’s dentistry and other dental consultations at Pali Grove.">
+  <section class="wrap inner-hero">
+    <a class="eyebrow breadcrumb" href="/atelier/pali-grove/">Home</a>
+    <h1>Dental treatments.</h1>
+    <p>Find out what you can discuss at a consultation, from a routine check-up to a concern about a specific tooth.</p>
+  </section>
+  <section class="wrap inner-content" aria-label="Available treatments">
+    <TreatmentList />
+  </section>
+  <section class="wrap first-visit section-space" aria-labelledby="help-title">
+    <div><h2 id="help-title">Unsure where to start?</h2></div>
+    <div><p>Choose a general consultation and use the visit to talk through your questions.</p><a class="button" href="/atelier/pali-grove/appointments/">Book a visit</a></div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+interface Props {
+  name: 'operatory' | 'exam' | 'dentist' | 'studio' | 'checkup' | 'aligner';
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+}
+const { name, alt, sizes, priority = false } = Astro.props;
+const dimensions = {
+  operatory: [1680, 622],
+  exam: [1400, 1000],
+  checkup: [960, 660],
+  aligner: [960, 660],
+  dentist: [800, 1000],
+  studio: [1200, 800],
+};
+const [width, height] = dimensions[name];
+const variants = name === 'operatory' ? [480, 880, width] : [480, width];
+const sourceSet = variants.map((size) => `/atelier/pali-grove/images/${name}-${size}.webp ${size}w`).join(', ');
+---
+<img
+  src={`/atelier/pali-grove/images/${name}-${width}.webp`}
+  srcset={sourceSet}
+  {sizes}
+  {width}
+  {height}
+  {alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+/>

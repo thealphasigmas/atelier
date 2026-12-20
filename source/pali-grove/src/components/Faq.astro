@@ -1,0 +1,12 @@
+---
+import { questions } from '../content';
+import Icon from './Icon.astro';
+---
+<div class="faq-list">
+  {questions.map(({ question, answer }) => (
+    <details>
+      <summary>{question}<Icon name="plus" size={20} /></summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>
