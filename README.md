@@ -6,6 +6,11 @@
 
 > **Portfolio demo.** Pali Grove is fictional, its imagery is generated, and its booking flow does not make real appointments.
 
+
+## Appointment preview
+
+[![Pali Grove’s sample appointment form with visit reason, language, date and time](readme-media/appointment-demo.webp)](https://thealphasigmas.github.io/atelier/pali-grove/appointments/)
+
 ## Explore the concept
 
 | Area | What to try |
